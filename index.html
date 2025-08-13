@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Currency Converter</title>
+<link rel="icon" href="logo.jpg" alt="#" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .converter-box {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 30px 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .logo {
+      width: 100px;
+      height: auto;
+      margin: 0 auto 15px;
+      display: block;
+    }
+
+    .converter-box h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    select, input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="converter-box">
+    <img src="logo.jpg" alt="Logo" class="logo">
+    <h1>Currency Converter</h1>
+
+    <input type="number" id="amount" placeholder="Enter amount" />
+
+    <select id="fromCurrency">
+      <option value="USD">USD - US Dollar</option>
+      <option value="EUR">EUR - Euro</option>
+      <option value="INR">INR - Indian Rupee</option>
+      <option value="GBP">GBP - British Pound</option>
+    </select>
+
+    <select id="toCurrency">
+      <option value="INR">INR - Indian Rupee</option>
+      <option value="USD">USD - US Dollar</option>
+      <option value="EUR">EUR - Euro</option>
+      <option value="GBP">GBP - British Pound</option>
+    </select>
+
+    <button onclick="convertCurrency()">Convert</button>
+    <div class="result" id="resultText"></div>
+  </div>
+
+  <script>
+    const exchangeRates = {
+      "USD": { "INR": 83.15, "EUR": 0.91, "GBP": 0.77, "USD": 1 },
+      "INR": { "USD": 0.012, "EUR": 0.011, "GBP": 0.0092, "INR": 1 },
+      "EUR": { "USD": 1.1, "INR": 91.4, "GBP": 0.85, "EUR": 1 },
+      "GBP": { "USD": 1.29, "INR": 107.5, "EUR": 1.17, "GBP": 1 }
+    };
+
+    function convertCurrency() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      const from = document.getElementById("fromCurrency").value;
+      const to = document.getElementById("toCurrency").value;
+
+      if (isNaN(amount)) {
+        document.getElementById("resultText").innerText = "Please enter a valid amount.";
+        return;
+      }
+
+      const rate = exchangeRates[from][to];
+      const converted = (amount * rate).toFixed(2);
+      document.getElementById("resultText").innerText = `${amount} ${from} = ${converted} ${to}`;
+    }
+  </script>
+</body>
+</html>
